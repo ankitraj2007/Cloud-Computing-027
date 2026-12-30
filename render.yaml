@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cloudwise
+    runtime: node
+    plan: free
+    rootDir: Project
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ROLL_NO
+        value: "2503215400027"
+      - key: DATABASE_URL
+        sync: false
